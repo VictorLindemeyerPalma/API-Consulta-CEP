@@ -26,7 +26,7 @@ Arquivo	Responsabilidade
 Interface.py	Interface gráfica (CustomTkinter): campo de busca, botão e exibição do resultado
 validacao.py	Valida o CEP informado (validacao_cep)
 consulta.py	Consulta a API ViaCEP e trata falhas de requisição (consulta_cep)
-[nome-do-arquivo-principal.py]	Orquestrador da versão em terminal
+Projeto RestApi.py	Orquestrador da versão em terminal
 
 Como a validação e a consulta ficam em módulos separados, a interface gráfica reaproveita a mesma lógica da versão em terminal, sem duplicar código.
 
@@ -42,7 +42,7 @@ Execute a interface gráfica:
 bash
 python Interface.py
 
-Para usar a versão em terminal: python [nome-do-arquivo-principal.py]
+Para usar a versão em terminal: python "Projeto RestApi.py"
 
 Como funciona
 A pessoa digita o CEP e clica em Consultar (ou aperta Enter).
@@ -88,7 +88,7 @@ File	Responsibility
 Interface.py	Graphical interface (CustomTkinter): search field, button and result display
 validacao.py	Validates the ZIP code input (validacao_cep)
 consulta.py	Queries the ViaCEP API and handles request failures (consulta_cep)
-[main-file-name.py]	Orchestrator of the terminal version
+Projeto RestApi.py	Orchestrator of the terminal version
 
 Because validation and lookup live in separate modules, the graphical interface reuses the same logic as the terminal version, with no duplicated code.
 
@@ -104,7 +104,7 @@ Run the graphical interface:
 bash
 python Interface.py
 
-To use the terminal version: python [main-file-name.py]
+To use the terminal version: python "Projeto RestApi.py"
 
 How it works
 The user types the ZIP code and clicks Consultar (or presses Enter).
