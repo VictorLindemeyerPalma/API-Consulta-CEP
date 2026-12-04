@@ -2,8 +2,6 @@ Consulta de CEP / Brazilian ZIP Code Lookup
 
 🌐 Idioma / Language: 🇧🇷 Português · 🇺🇸 English
 
-[Adicione aqui um print da interface / Add a screenshot of the interface here: salve em / save as docs/interface.png e use / and use ![Interface](docs/interface.png)]
-
 🇧🇷 Português
 
 Aplicação modular em Python que valida um CEP, consulta a API REST pública ViaCEP e exibe o endereço formatado. Possui interface gráfica (CustomTkinter) com tema escuro.
