@@ -1,100 +1,129 @@
-# API-Consulta-CEP
-(ING) Modular Python application that validates a Brazilian ZIP code (CEP), queries the
-public [ViaCEP](https://viacep.com.br) REST API, and displays the formatted address.
+Consulta de CEP / Brazilian ZIP Code Lookup
 
-## Features
+🌐 Idioma / Language: 🇧🇷 Português · 🇺🇸 English
 
-- ZIP code format validation before the request
-- Address lookup through the ViaCEP API
-- Error handling for network failures and non-existent ZIP codes
-- Formatted output
+[Adicione aqui um print da interface / Add a screenshot of the interface here: salve em / save as docs/interface.png e use / and use ![Interface](docs/interface.png)]
 
-## Tech stack
+🇧🇷 Português
 
-- Python 3
-- Requests
+Aplicação modular em Python que valida um CEP, consulta a API REST pública ViaCEP e exibe o endereço formatado. Possui interface gráfica (CustomTkinter) com tema escuro.
 
-## Project structure
+Funcionalidades
+Campo para digitar o CEP, com busca pelo botão Consultar ou pela tecla Enter
+Validação do CEP antes da consulta (campo vazio ou CEP inválido exibem uma mensagem)
+Consulta de endereço na API ViaCEP
+Feedback visual por cor: vermelho para erro, verde para sucesso e amarelo quando o CEP não é encontrado
+Exibição de logradouro, bairro, cidade/UF e CEP
+Tema escuro com paleta amarelo e azul, definida em um único dicionário (TEMA), o que facilita trocar as cores
+Tecnologias
+Python 3
+Requests para as chamadas HTTP e o tratamento de exceções
+CustomTkinter para a interface gráfica
+API REST ViaCEP
+Estrutura do projeto
 
-[Replace with your actual file names]
+O projeto é dividido em componentes, cada um com uma responsabilidade:
 
-| File | Responsibility |
-|---|---|
-| `main.py` | Orchestrates the program flow |
-| `validacao.py` | Validates the ZIP code input |
-| `consulta.py` | Sends the request to the ViaCEP API |
-| `exibicao.py` | Formats and displays the result |
+Arquivo	Responsabilidade
+Interface.py	Interface gráfica (CustomTkinter): campo de busca, botão e exibição do resultado
+validacao.py	Valida o CEP informado (validacao_cep)
+consulta.py	Consulta a API ViaCEP e trata falhas de requisição (consulta_cep)
+[nome-do-arquivo-principal.py]	Orquestrador da versão em terminal
 
-## How to run
+Como a validação e a consulta ficam em módulos separados, a interface gráfica reaproveita a mesma lógica da versão em terminal, sem duplicar código.
 
-```bash
+Como executar
+Clone o repositório:
+bash
 git clone https://github.com/VictorLindemeyerPalma/API-Consulta-CEP.git
 cd API-Consulta-CEP
-pip install requests
-python main.py
-```
+Instale as dependências:
+bash
+pip install requests customtkinter
+Execute a interface gráfica:
+bash
+python Interface.py
 
-## Usage example
+Para usar a versão em terminal: python [nome-do-arquivo-principal.py]
 
-[Paste a real input/output example from your program]
+Como funciona
+A pessoa digita o CEP e clica em Consultar (ou aperta Enter).
+validacao_cep verifica se o CEP é válido. Se não for, a interface mostra o erro.
+consulta_cep busca o endereço na ViaCEP.
+Se o endereço for encontrado, a interface exibe logradouro, bairro, cidade/UF e CEP. Se não, avisa que o CEP não foi encontrado.
+Exemplo de uso
 
-```
-Enter ZIP code: 90010-000
-Street: ...
-Neighborhood: ...
-City: ...
-State: RS
-```
+[Cole aqui um exemplo real: o CEP digitado e o resultado que aparece na tela]
 
-(PT-BR) # Consulta de CEP em Python
+Próximos passos
+[ ] Executar a consulta em segundo plano (threads), para a janela não travar enquanto espera a resposta da API
+[ ] Adicionar testes automatizados com pytest
+[ ] Criar uma API própria (FastAPI ou Flask) que exponha a consulta de CEP
+[ ] Adicionar cache para evitar consultas repetidas
+Autor
 
-Aplicação modular em Python que valida um CEP, consulta a API REST pública
-[ViaCEP](https://viacep.com.br) e exibe o endereço formatado.
+Victor Lindemeyer Palma Estudante de Engenharia de Software (UniLaSalle Canoas)
 
-Modular Python application that validates a Brazilian ZIP code (CEP), queries the
-public [ViaCEP](https://viacep.com.br) REST API, and displays the formatted address.
+LinkedIn · GitHub
 
-## Funcionalidades
+🇺🇸 English
 
-- Validação do formato do CEP antes da consulta
-- Consulta de endereço na API ViaCEP
-- Tratamento de erros de rede e de CEP inexistente
-- Exibição formatada do resultado
+Modular Python application that validates a Brazilian ZIP code (CEP), queries the public ViaCEP REST API and displays the formatted address. It includes a dark-themed graphical interface built with CustomTkinter.
 
-## Tecnologias
+Features
+Input field for the ZIP code, with search through the Consultar (Search) button or the Enter key
+ZIP code validation before the request (an empty field or an invalid ZIP code shows a message)
+Address lookup through the ViaCEP API
+Color-coded visual feedback: red for errors, green for success and yellow when the ZIP code is not found
+Display of street, neighborhood, city/state and ZIP code
+Dark theme with a yellow and blue palette, defined in a single dictionary (TEMA), which makes the colors easy to change
+Tech stack
+Python 3
+Requests for HTTP calls and exception handling
+CustomTkinter for the graphical interface
+ViaCEP REST API
+Project structure
 
-- Python 3
-- Requests
+The project is split into components, each with a single responsibility:
 
-## Estrutura do projeto
+File	Responsibility
+Interface.py	Graphical interface (CustomTkinter): search field, button and result display
+validacao.py	Validates the ZIP code input (validacao_cep)
+consulta.py	Queries the ViaCEP API and handles request failures (consulta_cep)
+[main-file-name.py]	Orchestrator of the terminal version
 
-[Troque pelos nomes reais dos seus arquivos]
+Because validation and lookup live in separate modules, the graphical interface reuses the same logic as the terminal version, with no duplicated code.
 
-| Arquivo | Responsabilidade |
-|---|---|
-| `main.py` | Orquestra o fluxo do programa |
-| `validacao.py` | Valida o CEP informado |
-| `consulta.py` | Faz a requisição à API ViaCEP |
-| `exibicao.py` | Formata e mostra o resultado |
-
-## Como executar
-
-```bash
+How to run
+Clone the repository:
+bash
 git clone https://github.com/VictorLindemeyerPalma/API-Consulta-CEP.git
 cd API-Consulta-CEP
-pip install requests
-python main.py
-```
+Install the dependencies:
+bash
+pip install requests customtkinter
+Run the graphical interface:
+bash
+python Interface.py
 
-## Exemplo de uso
+To use the terminal version: python [main-file-name.py]
 
-[Cole aqui um exemplo real de entrada e saída do seu programa]
+How it works
+The user types the ZIP code and clicks Consultar (or presses Enter).
+validacao_cep checks whether the ZIP code is valid. If not, the interface shows the error.
+consulta_cep fetches the address from ViaCEP.
+If the address is found, the interface displays street, neighborhood, city/state and ZIP code. Otherwise, it reports that the ZIP code was not found.
+Usage example
 
-```
-Digite o CEP: 90010-000
-Logradouro: ...
-Bairro: ...
-Cidade: ...
-UF: RS
-```
+[Paste a real example here: the ZIP code typed and the result shown on screen]
 
+Next steps
+[ ] Run the request in a background thread, so the window does not freeze while waiting for the API response
+[ ] Add automated tests with pytest
+[ ] Build a custom API (FastAPI or Flask) that exposes the ZIP code lookup
+[ ] Add caching to avoid repeated requests
+Author
+
+Victor Lindemeyer Palma Software Engineering student (UniLaSalle Canoas)
+
+LinkedIn · GitHub
